@@ -975,8 +975,8 @@
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
-      margin: 0 calc(var(--pad) * -1);
-      padding: 0 var(--pad) var(--s-2);
+      margin: calc(var(--s-3) * -1) calc(var(--pad) * -1) 0;
+      padding: var(--s-3) var(--pad);
       scroll-padding: 0 var(--pad);
     }
 
@@ -1028,8 +1028,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: saturate(.85) sepia(.12) contrast(1.04);
-      /* единая тёплая обработка всех фото */
+      object-position: center 22%;
+      filter: saturate(.94) contrast(1.03);
       transition: transform 800ms var(--ease);
     }
 
@@ -2128,13 +2128,8 @@
       <span class="sec-num" aria-hidden="true">02 / 04</span>
       <div class="gallery__head">
         <div class="gallery__intro">
-          <h2 class="h2" data-rise>Наши фото<br><em>(их&nbsp;пока мало)</em></h2>
-          <p class="muted" data-rise>Старых детских фотографий дома полно, а&nbsp;вот совместных за&nbsp;последние годы
-            почти нет. Пора это исправлять.</p>
-        </div>
-        <div class="stat" data-rise>
-          <span class="stat__num" data-fur="2">2</span>
-          <span class="stat__txt">совместных фото за&nbsp;последний год. Пора обновлять альбом.</span>
+          <h2 class="h2" data-rise>Наши фото</h2>
+          <p class="muted" data-rise>Хорошо, что эти кадры сохранились, но&nbsp;если честно&nbsp;— общих фотографий у&nbsp;нас всё равно маловато. Пора почаще доставать камеру, когда мы&nbsp;рядом.</p>
         </div>
       </div>
 
@@ -2300,11 +2295,6 @@
 
   <footer class="foot">
     <p>С&nbsp;днём рождения, мама</p>
-    <!-- Пасхалка: три нажатия на снежок. Долгое нажатие на телефоне показывает подсказку -->
-    <button class="egg" id="egg" type="button" aria-label="Снежок">
-      <span class="egg__ball" aria-hidden="true"></span>
-      <span class="egg__hint" id="eggHint">Обычный снежок</span>
-    </button>
   </footer>
 
   <!-- Пасхалка: «Какашки снеговика» -->
@@ -2373,12 +2363,12 @@
           'sq'   небольшая (4 колонки, 1 ряд)
        ========================================================= */
     const PHOTOS = [
-      {src: 'https://picsum.photos/seed/mama-sea/1000/1250', size: 'xl', year: '', caption: '', alt: 'Наше фото 1'},
-      {src: 'https://picsum.photos/seed/mama-dacha/1000/700', size: 'wide', year: '', caption: '', alt: 'Наше фото 2'},
-      {src: 'https://picsum.photos/seed/mama-school/1000/700', size: 'wide', year: '', caption: '', alt: 'Наше фото 3'},
-      {src: 'https://picsum.photos/seed/mama-winter/900/1200', size: 'tall', year: '', caption: '', alt: 'Наше фото 4'},
-      {src: 'https://picsum.photos/seed/mama-grad/900/700', size: 'sq', year: '', caption: '', alt: 'Наше фото 5'},
-      {src: 'https://picsum.photos/seed/mama-selfie/900/700', size: 'sq', year: '', caption: '', alt: 'Наше фото 6'},
+      {src: 'photo_1_2026-12-23_21-02-49.jpg', size: 'xl', year: '', caption: '', alt: 'Наше фото 1'},
+      {src: 'photo_2_2026-12-23_21-02-49.jpg', size: 'wide', year: '', caption: '', alt: 'Наше фото 2'},
+      {src: 'photo_5_2026-12-23_21-02-49.jpg', size: 'wide', year: '', caption: '', alt: 'Наше фото 3'},
+      {src: 'photo_3_2026-12-23_21-02-49.jpg', size: 'tall', year: '', caption: '', alt: 'Наше фото 4'},
+      {src: 'photo_4_2026-12-23_21-02-49.jpg', size: 'sq', year: '', caption: '', alt: 'Наше фото 5'},
+      {src: 'photo_6_2026-12-23_21-02-49.jpg', size: 'sq', pos: 'center 72%', year: '', caption: '', alt: 'Наше фото 6'},
     ];
 
     /* Бонусные пожелания после игры (выбирается случайное) */
@@ -2460,6 +2450,7 @@
           ${p.year ? `<span class="card__year">${p.year}</span>` : ''}
           ${p.caption ? `<span class="card__text">${bindShortWords(p.caption)}</span>` : ''}
         </figcaption>` : ''}`;
+          if (p.pos) $('img', fig).style.objectPosition = p.pos;
           frag.append(fig);
         });
         track.insertBefore(frag, future);
@@ -2639,14 +2630,10 @@
           scrollTrigger: {trigger: quote, start: 'top 88%', end: 'bottom 52%', scrub: 0.6},
         });
 
-        // 6. Галерея: пушистая двойка вращается и увеличивается при скролле, фото внутри рамок дают параллакс
-        G.fromTo('.stat__num', {rotation: -14, scale: 0.84}, {
-          rotation: 8, scale: 1.06, ease: 'none',
-          scrollTrigger: {trigger: '#gallery', start: 'top 85%', end: 'bottom 20%', scrub: 0.7},
-        });
+        // 6. Галерея: фото внутри рамок дают мягкий параллакс при скролле
         $$('#galleryTrack .card__media img').forEach((img) => {
-          G.fromTo(img, {yPercent: -7, scale: 1.14}, {
-            yPercent: 7, scale: 1.14, ease: 'none',
+          G.fromTo(img, {yPercent: -6, scale: 1.12}, {
+            yPercent: 6, scale: 1.12, ease: 'none',
             scrollTrigger: {trigger: '#gallery', start: 'top bottom', end: 'bottom top', scrub: 0.6},
           });
         });
@@ -2809,17 +2796,6 @@
           });
         });
 
-        const th = $('#travelHeart');
-        if (th) {
-          th.addEventListener('pointerdown', (e) => {
-            spawnPops(e.clientX, e.clientY, 8);
-            if (!G || RM) return;
-            const inner = $('canvas', th);
-            if (!inner) return;
-            G.fromTo(inner, {scale: 1.35, rotation: -20}, {scale: 1, rotation: 360, duration: 1.1, ease: 'elastic.out(1, 0.4)', overwrite: 'auto', onComplete: () => G.set(inner, {rotation: 0})});
-          });
-        }
-
         // Навигация внизу: плавный переход к выбранной секции
         $$('.dock__btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -2841,28 +2817,16 @@
           });
         });
 
-        // 4. Пушистая «2» в галерее: пружинит и на пару секунд меняет подпись
-        const statNum = $('.stat__num');
-        const statTxt = $('.stat__txt');
-        if (statNum && statTxt) {
-          const origTxt = statTxt.textContent;
-          let statTimer = 0;
-          statNum.addEventListener('pointerdown', (e) => {
-            spawnPops(e.clientX, e.clientY, 6);
-            statTxt.textContent = 'Сегодня сделаем ещё минимум одно!';
-            clearTimeout(statTimer);
-            statTimer = setTimeout(() => {statTxt.textContent = origTxt;}, 2600);
-            if (!G || RM) return;
-            G.fromTo(statNum, {scale: 1.28, rotation: -12}, {scale: 1, rotation: 0, duration: 1, ease: 'elastic.out(1.1, 0.35)', overwrite: 'auto'});
-          });
-        }
-
-        // 5. Фотокарточки в галерее: мягкий «лайк»-отклик при нажатии
+        // 4. Фотокарточки в галерее: плавный «лайк»-отклик без дёрганий и конфликта со скроллом
         $$('#galleryTrack .card:not(.card--future)').forEach((card) => {
+          const media = $('.card__media', card);
           card.addEventListener('click', (e) => {
             spawnPops(e.clientX, e.clientY, 5);
-            if (!G || RM) return;
-            G.fromTo(card, {scale: 0.95}, {scale: 1, duration: 0.8, ease: 'elastic.out(1, 0.4)', overwrite: 'auto'});
+            if (!G || RM || !media) return;
+            G.killTweensOf(media);
+            G.timeline()
+              .to(media, {scale: 0.965, duration: 0.18, ease: 'power2.out'})
+              .to(media, {scale: 1, duration: 0.55, ease: EASE});
           });
         });
 
@@ -3237,51 +3201,51 @@
       }
 
       /* =======================================================
-         7. ПАСХАЛКА «Какашки снеговика»
+         7. ПАСХАЛКА «Какашки снеговика» (на плавающем сердечке — 3 нажатия)
          ======================================================= */
       function initEgg() {
-        const egg = $('#egg');
-        const hint = $('#eggHint');
+        const th = $('#travelHeart');
         const modal = $('#eggModal');
-        const HINTS = ['Обычный снежок', 'Кажется, он не простой', 'Нажми ещё раз'];
-        let clicks = 0, pressTimer = 0, hideTimer = 0;
+        if (!th || !modal) return;
+        let clicks = 0, resetTimer = 0;
 
-        egg.addEventListener('click', () => {
+        th.addEventListener('click', (e) => {
+          e.stopPropagation();
           clicks++;
-          egg.classList.remove('is-shake'); void egg.offsetWidth; egg.classList.add('is-shake');
-          if (clicks === 2) egg.classList.add('is-cracked');
-          hint.textContent = HINTS[Math.min(clicks, HINTS.length - 1)];
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {clicks = 0;}, 4000);
+          spawnPops(e.clientX, e.clientY, clicks >= 3 ? 10 : 6);
+
+          if (G && !RM) {
+            const inner = $('canvas', th);
+            if (inner) {
+              G.fromTo(inner, {scale: 1.32, rotation: -18}, {
+                scale: 1, rotation: 360, duration: 0.95, ease: 'elastic.out(1, 0.42)',
+                overwrite: 'auto', onComplete: () => G.set(inner, {rotation: 0}),
+              });
+            }
+          }
+
           if (clicks >= 3) {
             clicks = 0;
-            egg.classList.remove('is-cracked', 'show-hint');
-            hint.textContent = HINTS[0];
             openModal(modal);
             snowBurst();
           }
         });
-
-        // Долгое нажатие на телефоне показывает подсказку
-        egg.addEventListener('pointerdown', () => {
-          clearTimeout(pressTimer);
-          pressTimer = setTimeout(() => {
-            egg.classList.add('show-hint');
-            clearTimeout(hideTimer);
-            hideTimer = setTimeout(() => egg.classList.remove('show-hint'), 2400);
-          }, 450);
-        });
-        ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => egg.addEventListener(ev, () => clearTimeout(pressTimer)));
-        egg.addEventListener('contextmenu', (e) => e.preventDefault());
       }
 
       /* --- Модальное окно: фокус, Esc, клик по фону --- */
       let lastFocus = null;
       function openModal(m) {
+        if (!m.hidden) return;
         lastFocus = document.activeElement;
         m.hidden = false;
+        const openedAt = performance.now();
         requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add('is-open')));
         $('.modal__close', m).focus({preventScroll: true});
         const onKey = (e) => {if (e.key === 'Escape') close();};
         const close = () => {
+          if (performance.now() - openedAt < 250) return;
           m.classList.remove('is-open');
           setTimeout(() => {m.hidden = true;}, RM ? 0 : 520);
           document.removeEventListener('keydown', onKey);
